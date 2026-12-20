@@ -35,7 +35,8 @@ cask "purrmit" do
 
   postflight_steps do
     on_macos do
-      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/purrmit"]
+      run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/purrmit"],
+          writable_paths: ["{{staged_path}}/purrmit"], must_succeed: false
     end
   end
 
